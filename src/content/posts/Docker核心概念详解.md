@@ -1,5 +1,5 @@
 ---
-title: Docker 核心概念详解：从镜像到 Compose 的一次彻底梳理
+title: Docker 核心概念详解
 description: 从零讲清 Docker 的四个核心概念（镜像、容器、Docker 引擎、Compose）。
 date: 2026-08-28
 tags: [Docker, 环境配置]
