@@ -8,7 +8,7 @@ export interface SocialLink {
 export const profile = {
   name: 'Linhui Deng',
   siteName: 'DevLog Hub',
-  bio: '研二在读 | 通信专业 | 大模型 Agent 研发实习中',
+  bio: '2027届毕业 | AI/Agent 应用开发 | Agent 算法',
   avatar: '/avatar.jpg', // 头像图片路径，例如 /avatar.png，留空则显示首字母占位
   social: [
     { label: 'GitHub', url: 'https://github.com/DerrickLinus' },
