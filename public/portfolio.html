@@ -3,283 +3,974 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>求职作品集 · 开源贡献与项目清单</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<title>作品集 · 邓淋晖</title>
+<meta name="description" content="邓淋晖的求职作品集：项目、开源贡献与竞赛获奖">
+<script>
+// 亮暗主题：与博客共用 localStorage 的 theme 键，在首屏渲染前设置，避免闪烁
+(function () {
+  try {
+    var t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.classList.toggle('dark', t === 'dark');
+  } catch (e) {}
+})();
+</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&family=JetBrains+Mono:wght@400&display=swap">
+<!-- 标题衬线字体：异步加载，加载不到就用系统字体，不阻塞渲染 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{
-  --ink:#14181a;
-  --muted:#5b6663;
-  --line:#d6dbd5;
-  --line-soft:#e6eae5;
-  --accent:#0e6350;
-  --accent-bg:#e7f1ec;
-  --code-bg:#f0f2ef;
-  --code-ink:#22302c;
+  --bg:#ffffff; --bg-soft:#f5f7f5; --bg-card:#ffffff;
+  --ink:#17191a; --ink-2:#3d4442; --muted:#5f6763;
+  --line:#e2e7e3; --line-strong:#c9d1cc;
+  --accent:#0e6350; --accent-ink:#ffffff; --accent-soft:#e7f1ec;
+  --warn-ink:#8a5a00; --warn-bg:#fdf3dd;
+  --code-bg:#eef1ee; --code-ink:#22302c;
+  --shadow:0 1px 2px rgba(20,30,26,.05), 0 10px 26px -14px rgba(20,30,26,.18);
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC",SimSun,serif;
+  --sans:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC","Segoe UI",sans-serif;
+  --mono:ui-monospace,"SF Mono",Consolas,"JetBrains Mono",Menlo,monospace;
 }
-@page{ size:A4; margin:15mm 14mm 15mm 14mm; }
-*{ box-sizing:border-box; }
-html,body{ background:#fff; }
-body{
-  margin:0;
-  font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",-apple-system,"Segoe UI",sans-serif;
-  font-size:10.5pt;
-  line-height:1.75;
-  color:var(--ink);
-  -webkit-print-color-adjust:exact;
-  print-color-adjust:exact;
-  text-rendering:optimizeLegibility;
+html.dark{
+  --bg:#0a0a0a; --bg-soft:#161616; --bg-card:#121212;
+  --ink:#f5f5f5; --ink-2:#d4d4d4; --muted:#a3a3a3;
+  --line:#262626; --line-strong:#404040;
+  --accent:#5cc4aa; --accent-ink:#04211a; --accent-soft:rgba(92,196,170,.12);
+  --warn-ink:#e6c069; --warn-bg:rgba(230,192,105,.12);
+  --code-bg:#1c1c1c; --code-ink:#cfe3dc; --shadow:none;
 }
-h1,h2,h3,h4{
-  font-family:"Noto Serif SC","Source Han Serif SC","Microsoft YaHei",serif;
-  line-height:1.4;
-  break-after:avoid-page;
-  page-break-after:avoid;
-}
-h1{
-  font-size:19pt;
-  margin:0 0 .6em;
-  padding-bottom:.35em;
-  border-bottom:2px solid var(--accent);
-  letter-spacing:.01em;
-}
-h2{
-  font-size:14pt;
-  margin:1.9em 0 .7em;
-  padding-bottom:.3em;
-  border-bottom:1px solid var(--line);
-}
-h3{
-  font-size:11.5pt;
-  margin:1.5em 0 .5em;
-}
-h3:first-of-type{ margin-top:1em; }
-p{ margin:.7em 0; }
-strong{ font-weight:700; }
-hr{
-  border:0;
-  border-top:1px dashed var(--line);
-  margin:1.6em 0;
-}
-blockquote{
-  margin:1em 0;
-  padding:.75em 1em;
-  background:var(--accent-bg);
-  border-left:3px solid var(--accent);
-  border-radius:0 3px 3px 0;
-  font-size:10pt;
-  color:#26332f;
-}
-blockquote p{ margin:.3em 0; }
-ul,ol{ margin:.6em 0; padding-left:1.5em; }
-li{ margin:.3em 0; break-inside:avoid; page-break-inside:avoid; }
-li > ul, li > ol{ margin:.25em 0; }
-a{ color:var(--accent); text-decoration:none; border-bottom:1px solid rgba(14,99,80,.35); }
-code{
-  font-family:"JetBrains Mono",Consolas,"Courier New",monospace;
-  font-size:.88em;
-  background:var(--code-bg);
-  color:var(--code-ink);
-  padding:.1em .35em;
-  border-radius:3px;
-  word-break:break-word;
-}
-pre{
-  background:var(--code-bg);
-  border:1px solid var(--line-soft);
-  border-radius:4px;
-  padding:.8em 1em;
-  overflow-x:auto;
-  break-inside:avoid;
-  page-break-inside:avoid;
-}
-pre code{ background:none; padding:0; font-size:9pt; }
-table{
-  width:100%;
-  border-collapse:collapse;
-  margin:1em 0;
-  font-size:9.5pt;
-  break-inside:auto;
-}
-thead{ display:table-header-group; }
-th,td{
-  border:1px solid var(--line);
-  padding:.5em .7em;
-  text-align:left;
-  vertical-align:top;
-}
-th{
-  background:#eef2ee;
-  font-weight:700;
-  white-space:nowrap;
-}
-tbody tr{ break-inside:avoid; page-break-inside:avoid; }
-td code{ font-size:.85em; }
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.75;transition:background-color .2s,color .2s}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+[hidden]{display:none!important}
+code{font-family:var(--mono);font-size:.88em;background:var(--code-bg);color:var(--code-ink);padding:.1em .38em;border-radius:4px;word-break:break-word}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.35;margin:0}
+p{margin:.6em 0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 
-/* 屏幕预览时给一点版心留白，方便确认再打印 */
-@media screen{
-  body{ max-width:820px; margin:0 auto; padding:32px 24px 64px; }
+/* ---------- 顶栏 ---------- */
+.topbar{border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:52px}
+.brand{font-weight:600;color:var(--ink);font-size:14.5px}
+.brand:hover{text-decoration:none;color:var(--accent)}
+.iconbtn{appearance:none;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);width:34px;height:34px;border-radius:999px;display:inline-grid;place-items:center;cursor:pointer;font-size:15px;line-height:1}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---------- 首屏：姓名 + GitHub ---------- */
+.hero{padding:44px 0 28px}
+.hero .name{font-size:clamp(28px,4vw,38px);letter-spacing:.02em}
+.hero .gh{font-family:var(--sans);font-weight:500;font-size:15px;letter-spacing:0;margin-left:14px}
+
+/* ---------- 顶部板块卡片（吸顶） ---------- */
+.tabs{position:sticky;top:0;z-index:20;background:var(--bg);background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding-top:10px;padding-bottom:10px}
+.tab{appearance:none;text-align:left;cursor:pointer;background:var(--bg-card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;color:var(--ink);font-family:inherit;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;transition:border-color .15s,background-color .15s}
+.tab:hover{border-color:var(--line-strong)}
+.tab .t{font-family:var(--serif);font-size:17px;font-weight:700}
+.tab .n{font-size:13px;color:var(--muted)}
+.tab .d{flex-basis:100%;font-size:12.5px;color:var(--muted);line-height:1.5}
+.tab[aria-selected="true"]{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent);background:var(--accent-soft)}
+.tab[aria-selected="true"] .n{color:var(--accent)}
+
+/* ---------- 通用小件 ---------- */
+.badge{display:inline-flex;align-items:center;border-radius:999px;padding:0 9px;font-size:12px;font-weight:600;line-height:1.75;white-space:nowrap;border:1px solid var(--line-strong);color:var(--ink-2);background:var(--bg-card)}
+.badge.ok{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.badge.soft{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+.badge.warn{background:var(--warn-bg);border-color:transparent;color:var(--warn-ink)}
+.badge.muted{border-style:dashed;color:var(--muted);background:transparent}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:0 7px;font-family:var(--mono);line-height:1.7}
+.ph{border:1.5px dashed var(--line-strong);background:var(--bg-soft);color:var(--muted);display:grid;place-items:center;text-align:center;border-radius:12px;font-size:13.5px;line-height:1.6;padding:16px;min-height:120px}
+.ph b{display:block;font-weight:600;color:var(--ink-2)}
+.ph code{font-size:12px}
+.view{padding:28px 0 56px}
+
+/* ---------- 项目：总览 ---------- */
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.pcard{display:flex;flex-direction:column;background:var(--bg-card);border:1px solid var(--line);border-radius:14px;overflow:hidden;color:var(--ink);transition:transform .15s,box-shadow .15s,border-color .15s}
+.pcard:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--line-strong);text-decoration:none}
+.pcard .cover{aspect-ratio:16/9;background:var(--bg-soft);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.pcard .cover img{width:100%;height:100%;object-fit:cover;display:block}
+.pcard .cover .badge{position:absolute;left:10px;top:10px;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+/* 封面 / 横幅缺图时，占位块铺满容器 */
+.cover .ph,.banner .ph{position:absolute;inset:0;border:0;border-radius:0;min-height:0}
+.pcard .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pcard h3{font-size:19px}
+.pcard .sum{color:var(--muted);font-size:14.5px;margin:0;flex:1}
+.pcard .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
+.pcard .more{font-size:14px;font-weight:600;white-space:nowrap}
+
+/* ---------- 项目：详情 ---------- */
+.detail{max-width:880px;margin:0 auto}
+.back{appearance:none;background:none;border:1px solid var(--line-strong);color:var(--ink);border-radius:999px;padding:4px 14px 4px 11px;font-size:14px;cursor:pointer;font-family:inherit;margin-bottom:18px}
+.back:hover{border-color:var(--accent);color:var(--accent)}
+.detail h2{font-size:clamp(24px,3.4vw,32px)}
+.detail .meta{color:var(--muted);font-size:14.5px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:8px}
+.detail .banner{position:relative;margin:22px 0 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;aspect-ratio:2/1;background:var(--bg-soft)}
+.detail .banner img{width:100%;height:100%;object-fit:cover;display:block}
+.dsec{margin-top:34px;border-top:1px solid var(--line);padding-top:18px}
+.dsec h3{font-size:20px;display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
+.dsec h3::before{content:"";width:4px;height:18px;background:var(--accent);border-radius:2px;align-self:center}
+.dsec h3 .num{font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:400}
+.lead{font-size:16px}
+/* 核心技术：名称 + 说明 */
+.tech{display:grid;grid-template-columns:132px 1fr;gap:10px 20px;margin:14px 0}
+.tech dt{font-weight:600;color:var(--ink)}
+.tech dd{margin:0;color:var(--ink-2)}
+
+.figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:16px 0;align-items:start}
+figure{margin:0}
+figure .imgbox{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg-soft)}
+figure img{width:100%;display:block;cursor:zoom-in}
+figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+
+.playerwrap{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000;aspect-ratio:16/9}
+.playerwrap video{width:100%;height:100%;display:block}
+.playerwrap .ph{position:absolute;inset:0;border:0;border-radius:0}
+
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--bg-card)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13px;white-space:nowrap;background:var(--bg-soft)}
+tr:first-child th,tr:first-child td{border-top:none}
+td:first-child{white-space:nowrap;font-weight:600}
+
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:40px;padding-top:18px;border-top:1px solid var(--line)}
+.pager a{max-width:48%;font-size:14.5px;font-weight:600}
+.pager a:last-child{text-align:right}
+.pager .k{display:block;font-size:12.5px;color:var(--muted);font-weight:400}
+
+/* ---------- 开源贡献 ---------- */
+.story{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:18px 20px;background:var(--bg-soft);margin-bottom:28px}
+.story h2{font-size:20px;margin-bottom:6px}
+.story .ointro{margin-top:2px}
+.story .oline{color:var(--muted);font-size:14.5px}
+.story p{margin:.4em 0}
+.layers{display:grid;gap:6px;margin-top:14px;font-size:14px}
+.layers .row{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:baseline}
+.layers .ly{color:var(--muted);font-family:var(--mono);font-size:12.5px}
+.layers .chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line-strong);border-radius:6px;padding:0 8px;font-size:13px;background:var(--bg-card);line-height:1.75}
+.ogroup{margin-top:26px}
+.ghead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.ghead h2{font-size:20px}
+.ghead .gnote{color:var(--muted);font-size:14px}
+.oitem{border:1px solid var(--line);border-radius:12px;background:var(--bg-card);margin-bottom:10px;overflow:hidden;scroll-margin-top:96px}
+.oitem.muted{border-style:dashed;background:transparent}
+.ohead{width:100%;appearance:none;background:none;border:0;color:var(--ink);font-family:inherit;text-align:left;cursor:pointer;padding:14px 16px 12px;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:start}
+.ohead:hover .ot{color:var(--accent)}
+.oitem .ot{font-size:16.5px;font-weight:700;font-family:var(--serif);line-height:1.45}
+.oitem .os{grid-column:1;color:var(--muted);font-size:14px}
+.obadges{grid-column:2;grid-row:1 / span 2;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.chev{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.chev::after{content:"展开 ▾"}
+[aria-expanded="true"] > .obadges .chev::after{content:"收起 ▴"}
+.obody{padding:14px 16px 16px;border-top:1px dashed var(--line);display:grid;grid-template-columns:1fr 1fr;gap:14px 24px}
+.fact .fl{font-size:12.5px;color:var(--accent);font-weight:700;letter-spacing:.04em;margin-bottom:2px}
+.fact p{margin:0;font-size:14.5px;color:var(--ink-2)}
+.olinks{display:flex;flex-wrap:wrap;gap:8px;grid-column:1 / -1}
+.oreflink{font-family:var(--mono);font-size:12.5px;border:1px solid var(--line-strong);border-radius:6px;padding:0 8px;color:var(--ink-2);background:var(--bg-soft);line-height:1.8}
+.oreflink:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+
+/* ---------- 竞赛获奖 ---------- */
+/* 获奖页按分类分段：竞赛获奖 / 奖学金 / 荣誉称号 / 其他获奖 */
+.agroup{margin-bottom:36px}
+.tl{position:relative;margin-top:6px}
+.tl::before{content:"";position:absolute;left:91px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tlitem{position:relative;display:grid;grid-template-columns:76px 1fr;gap:0 36px;padding-bottom:20px}
+.tlitem::before{content:"";position:absolute;left:84px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);box-sizing:content-box}
+.tlitem .date{font-family:var(--mono);font-size:13px;color:var(--muted);padding-top:4px}
+.acard{border:1px solid var(--line);border-radius:12px;background:var(--bg-card);padding:16px 18px;display:grid;grid-template-columns:1fr 132px;gap:16px}
+.acard h3{font-size:18px;line-height:1.45}
+.arank{color:var(--accent);font-weight:600;margin-left:10px}
+.acard .rk{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px}
+.acard dl{margin:12px 0 0;display:grid;grid-template-columns:64px 1fr;gap:4px 10px;font-size:14.5px}
+/* 条目名（奖项 / 角色 / 核心贡献）加粗用正文色，具体内容常规字重、稍浅 */
+.acard dt{color:var(--ink);font-weight:600}
+.acard dd{margin:0;color:var(--ink-2);font-weight:400}
+.cert{border:1px solid var(--line);border-radius:8px;overflow:hidden;aspect-ratio:3/4;background:var(--bg-soft);align-self:start}
+.cert img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+.cert .ph{min-height:0;height:100%;border:0;border-radius:0;font-size:12px;padding:8px}
+.rk-1{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.rk-2{border-color:var(--accent);color:var(--accent)}
+.todo{color:var(--muted);font-style:italic}
+
+/* ---------- 灯箱 / 页脚 ---------- */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.84);display:grid;place-items:center;padding:24px;cursor:zoom-out}
+.lb img{max-width:min(96vw,1400px);max-height:86vh;object-fit:contain;border-radius:6px;background:#fff}
+.lb .cap{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#e5e5e5;font-size:14px}
+.lb .iconbtn{position:absolute;top:14px;right:16px;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35);color:#fff;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--muted);font-size:13.5px}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:820px){.pgrid{grid-template-columns:1fr}}
+@media (max-width:760px){.obody{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .hero{padding:30px 0 20px}
+  .tabs .wrap{gap:6px}
+  .tab{padding:8px 6px;justify-content:center;flex-direction:column;align-items:center;gap:0;border-radius:10px}
+  .tab .d{display:none}
+  .tab .t{font-size:15px}
+  .tab .n{font-size:11.5px;line-height:1.3}
+  .tech{grid-template-columns:1fr;gap:0}
+  .tech dd{margin-bottom:8px}
+  .layers .row{grid-template-columns:1fr;gap:2px}
+  .tl::before{left:5px}
+  .tlitem{grid-template-columns:1fr;gap:2px;padding-left:22px}
+  .tlitem::before{left:0;width:8px;height:8px;border-width:2px;top:9px}
+  .acard{grid-template-columns:1fr}
+  .cert{aspect-ratio:3/2;max-width:240px}
+  .pager{flex-direction:column}
+  .pager a{max-width:100%}
+  .pager a:last-child{text-align:left}
 }
 </style>
 </head>
 <body>
-<h1>作品集 · 开源贡献与项目清单</h1>
-<blockquote>
-<p><strong>GitHub</strong>：<a href="https://github.com/DerrickLinus">https://github.com/DerrickLinus</a></p>
-</blockquote>
-<hr>
-<h2>一、开源贡献 · Tencent/WeKnora（34.1k star 开源 RAG / Agent 平台）</h2>
-<p>排查起点：同一套 ReAct agent 在 GLM-5.3、DeepSeek-V4.1-Flash 下出现答案不生成、思考死循环、重复渲染卡死，而 Qwen 一切正常。结论不是&quot;智能体没针对模型调优&quot;，而是<strong>harness 工程缺陷被特定模型行为触发</strong>——共定位 5 项根因，全部附可复查的 upstream 链接。</p>
-<hr>
-<h3>1. 思考强度档位在 Harness 层被静默丢弃　<code>✅ 已合入上游</code></h3>
-<p>配置页提供六档思考强度，选项也确实传到后端，但 wire 层只发出一个 <code>enable_thinking</code> 布尔，<strong>六个档位一档都没生效</strong>；对不认识该布尔的中转后端，&quot;关闭&quot;档同样是谎言选项。根因是能力声明层（<code>Capabilities()</code>）按&quot;missing key = 支持&quot;的语义虚报档位，而请求编码层只能表达一个布尔，两方各说各话且都不报错。</p>
-<p><strong>本人贡献</strong>：#3551 独立发现并完成四层取证（行为 A/B → UI 请求预览 → wire 逐字节对比 → 同 url/key 的 provider 对照实验）；实现 #3552 并被维护者 squash merge 进上游 main（commit <code>a9d71038</code>，4 files +114 行，含 4 个先红后绿测试）；review 轮响应维护者指出的 opt-in 组合不一致并当日修复；同 issue 的撞车 PR #3628 被维护者关闭（<code>Closing in favour of #3552</code>）。</p>
-<ul>
-<li>PR（merged）：<a href="https://github.com/Tencent/WeKnora/pull/3552">https://github.com/Tencent/WeKnora/pull/3552</a></li>
-<li>Issue：<a href="https://github.com/Tencent/WeKnora/issues/3551">https://github.com/Tencent/WeKnora/issues/3551</a></li>
-<li>📎 <strong>完整失败分析（执行过程 / 根因判断 / 修复方案 / 验证结果）</strong>：<a href="agent-failure-analysis.html">failure-analysis-thinking-levels.html</a></li>
-</ul>
-<hr>
-<h3>2. 前端答案跨轮堆叠与浏览器卡死　<code>✅ 修复方案与本人一致并被上游采纳</code></h3>
-<p>ReAct 每轮新建 answer 事件时会<strong>继承上一轮事件的全部文本</strong>再追加，叠加打字机&quot;目标变短即归零重打&quot;与每帧全文 markdown 重解析，导致答案反复从头渲染，第 N 轮接近立方级工作量，最终主线程饱和、窗口无响应。</p>
-<p><strong>本人贡献</strong>：issue #3383 提出者——根因分析被采纳，上游修复 PR 与本地方案<strong>逐字符一致</strong>；在 #3386 担任独立验证者（A/B 实测&quot;卸下守卫 5/5 堆叠 vs 装回 0 复制&quot;、守卫日志取证 38512 字符恶劣场景），归因部分被作者写入 PR 描述。</p>
-<ul>
-<li>上游落地：<a href="https://github.com/Tencent/WeKnora/pull/3386">https://github.com/Tencent/WeKnora/pull/3386</a>（squash <code>30171451</code>）</li>
-<li>本人报告：<a href="https://github.com/Tencent/WeKnora/issues/3383">https://github.com/Tencent/WeKnora/issues/3383</a></li>
-</ul>
-<hr>
-<h3>3. 快速问答 length 静默截断：零答案、零错误　<code>✅ 已闭环</code></h3>
-<p>混合推理模型的思考 token 与正文共享同一预算，思考烧尽预算后 <code>finish_reason=length</code>、answer 通道为空，但整条链路对 length <strong>零检测</strong>——发一个空事件即标记&quot;正常完成&quot;，用户看到&quot;已引用 2 篇文档&quot;后没有下文。</p>
-<p><strong>本人贡献</strong>：issue #3509 提出者（file:line 根因链 + A/B 对照证据，后被证明是社区实现 PR 的蓝本）；PR #3515 由社区贡献者按该规格实现并当日合并，本人完成 <strong>post-merge 真机验证</strong>（兜底文案出现、<code>truncated:true</code> 全链路落库生效）与 diff 复审，发现 fallback 路径的同款缺口。</p>
-<ul>
-<li>本人报告：<a href="https://github.com/Tencent/WeKnora/issues/3509">https://github.com/Tencent/WeKnora/issues/3509</a></li>
-<li>社区实现：<a href="https://github.com/Tencent/WeKnora/pull/3515">https://github.com/Tencent/WeKnora/pull/3515</a>（merged <code>78d7d862</code>）</li>
-</ul>
-<hr>
-<h3>4. GLM/Zhipu 无 provider adapter，无法关闭思考　<code>✅ 上游已以更深方案落地（本人独立推导一致）</code></h3>
-<p>provider 注册表没有智谱适配，请求落到默认的&quot;什么都不发&quot;策略，模型默认持续思考；而智谱对&quot;关闭思考&quot;直连会报 1210 错误——这是一个<strong>没有正确配置可抄</strong>的跨厂商契约问题。</p>
-<p><strong>本人贡献</strong>：本地复现 1210 + 官方 API 五组 curl 实测定参，独立推导出&quot;<code>off</code> 映射 <code>null</code>、永不发 <code>disabled</code>&quot;的设计；上游 #3470/#3489 以 vendor 层重建落地后，本人完成真机验证（目录命中、<code>off:null</code> 生效、thinking-format 正确）；并由此延伸发现 provider=generic 的存量迁移陷阱（见第 1 条）。</p>
-<ul>
-<li>上游实现：<a href="https://github.com/Tencent/WeKnora/pull/3470">https://github.com/Tencent/WeKnora/pull/3470</a></li>
-</ul>
-<hr>
-<h3>5. 截断答案&quot;续写&quot;，但前半部分丢失　<code>🔍 已定位（上游以终止方案覆盖）</code></h3>
-<p><code>length</code> 不被视为自然停止，半截答案进入消息历史，模型下一轮自发&quot;补全剩余内容&quot;——但前端把第一轮答案当 preamble 标记 superseded 丢弃，<strong>模型看得到前半部分，用户看不到</strong>。</p>
-<p><strong>本人贡献</strong>：定位完整机制链（length 非自然停止 → 截断答案进历史 → preamble 被丢弃），并作为 #3362 现场证据的独立佐证；上游以&quot;终止本轮 + 截断标记&quot;方案覆盖，本人转 post-merge 验证。</p>
-<hr>
-<h2>二、Agent Demo · 山野游伴：动物园智能游伴 Agent</h2>
-<p><strong>仓库</strong>：<a href="https://github.com/DerrickLinus/zoom-champion-agent">https://github.com/DerrickLinus/zoom-champion-agent</a>　|　<code>FastAPI · Qwen · React 19 · NetworkX</code></p>
-<h3>项目背景</h3>
-<p>南京红山森林动物园是国内少数<strong>坚持不靠动物表演、以动物福利为经营底线</strong>的城市动物园，因此面对传统景区共有的可持续性困境：客流成倍增长，人力密集型讲解无法承载；而园区真正有价值的内容——公众号文章、场馆讲解词、饲养员的日常记录——散落在各处，游客无法深度体验这些故事。</p>
-<h3>项目简介</h3>
-<p>「山野游伴」用一句话解决上述矛盾：用户说&quot;我带着 3 岁孩子，只有 2 小时，怕晒，不想爬山，想看灵长类&quot;，它就规划出约束内的路线并解释为什么这样安排；游中说一句&quot;累了&quot;或&quot;这个馆太挤了&quot;，实时调整剩余行程；到馆后由人格化&quot;动物搭子&quot;讲解并支持语音问答；整条路线还能变成一场边走边玩的互动故事。</p>
-<p><strong>核心设计主张：不让大模型编造路线。</strong> LLM 只负责它擅长的两件事——理解（自然语言 → 结构化需求）与表达（解释、讲解、叙事）；流程调度由确定性 Orchestrator 状态机完成，路线在加权拓扑图（14 节点 / 20 边，含距离、坡度、遮荫率、拥挤度）上用 Dijkstra + 贪心插入计算。</p>
-<h3>运行效果</h3>
-<table>
-<thead>
-<tr>
-<th>维度</th>
-<th>实测结果</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>意图解析准确率</td>
-<td>24 条中文口语评测集：Qwen <strong>100%（24/24）</strong>；规则兜底 54.2%</td>
-</tr>
-<tr>
-<td>约束回归测试</td>
-<td>9 项全绿（时间预算不超限、必去保留、避开生效、非法 POI 拦截、重规划保留已访问节点等），0.4s</td>
-</tr>
-<tr>
-<td>路线规划延迟</td>
-<td>P50 <strong>3.2ms</strong> / P95 3.9ms（180 次 × 3 组偏好画像，含 HTTP 往返）</td>
-</tr>
-<tr>
-<td>事件重规划延迟</td>
-<td>P50 <strong>3.6ms</strong> / P95 4.0ms（40 次）</td>
-</tr>
-<tr>
-<td>游中动态调整</td>
-<td>疲劳、饥饿、提前离园、拥堵等 <strong>8 类事件</strong>触发剩余路线局部重规划，固定已访问节点</td>
-</tr>
-<tr>
-<td>讲解与语音</td>
-<td>4 套差异化 persona 游伴，知识片段检索注入 + 语音提问（ASR）与朗读（TTS）</td>
-</tr>
-<tr>
-<td>降级能力</td>
-<td><strong>拔掉 API Key 系统照样能跑</strong>：Qwen → 规则解析、百炼问答 → 本地知识库、TTS → 浏览器合成</td>
-</tr>
-<tr>
-<td>前端</td>
-<td>React 移动端高保真原型，11 个页面、5 个动物搭子角色、NPC 任务与印章体系</td>
-</tr>
-</tbody></table>
-<hr>
-<h2>三、技术博客 · DevLog-Hub</h2>
-<p><strong>仓库</strong>：<a href="https://github.com/DerrickLinus/DevLog-Hub">https://github.com/DerrickLinus/DevLog-Hub</a>　|　<strong>线上</strong>：<a href="https://dlhblog.com/">https://dlhblog.com/</a></p>
-<p><strong>简介</strong>：个人技术博客，承载技术文章、系列教程、资源收藏与项目展示四个板块。支持 Markdown 写作与 Content Collections 类型安全、亮暗主题、<strong>Pagefind 中文全文搜索</strong>、Giscus 评论、RSS 订阅、KaTeX 公式与 Shiki 双主题代码高亮、阅读时长与粘性目录、移动端目录抽屉；纯静态输出、默认零 JS，Lighthouse 表现友好。</p>
-<p><strong>技术栈</strong>：Astro 5（静态生成）· TypeScript · Tailwind CSS · Astro Content Collections · Pagefind · Giscus · Umami · Vercel（push 即自动构建上线）</p>
-<p><strong>开发情况</strong>：<strong>使用 AI 三天完成从脚手架到完整网站功能的交付上线</strong>（2026-08-19 首个 <code>init: astro blog scaffold</code> 提交 → 08-21 内容体系与域名切换收尾）。AI 承担脚手架搭建与功能实现，本人负责技术选型、内容架构设计与上线验收——完整的 AI 辅助全栈交付闭环。</p>
-<hr>
-<h2>附：链接索引</h2>
-<table>
-<thead>
-<tr>
-<th>#</th>
-<th>内容</th>
-<th>链接</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>1</td>
-<td>思考档位虚报 · PR（merged <code>a9d71038</code>）</td>
-<td><a href="https://github.com/Tencent/WeKnora/pull/3552">https://github.com/Tencent/WeKnora/pull/3552</a></td>
-</tr>
-<tr>
-<td>2</td>
-<td>思考档位虚报 · Issue</td>
-<td><a href="https://github.com/Tencent/WeKnora/issues/3551">https://github.com/Tencent/WeKnora/issues/3551</a></td>
-</tr>
-<tr>
-<td>3</td>
-<td>思考档位虚报 · 完整失败分析（HTML）</td>
-<td><a href="agent-failure-analysis.html">2026-10-15-agent-failure-analysis-thinking-levels copy.html</a></td>
-</tr>
-<tr>
-<td>4</td>
-<td>前端堆叠与卡死 · 上游修复 PR</td>
-<td><a href="https://github.com/Tencent/WeKnora/pull/3386">https://github.com/Tencent/WeKnora/pull/3386</a></td>
-</tr>
-<tr>
-<td>5</td>
-<td>前端堆叠与卡死 · 本人报告</td>
-<td><a href="https://github.com/Tencent/WeKnora/issues/3383">https://github.com/Tencent/WeKnora/issues/3383</a></td>
-</tr>
-<tr>
-<td>6</td>
-<td>快速问答静默截断 · 本人报告</td>
-<td><a href="https://github.com/Tencent/WeKnora/issues/3509">https://github.com/Tencent/WeKnora/issues/3509</a></td>
-</tr>
-<tr>
-<td>7</td>
-<td>快速问答静默截断 · 社区实现 PR</td>
-<td><a href="https://github.com/Tencent/WeKnora/pull/3515">https://github.com/Tencent/WeKnora/pull/3515</a></td>
-</tr>
-<tr>
-<td>8</td>
-<td>Agent Demo · 山野游伴</td>
-<td><a href="https://github.com/DerrickLinus/zoom-champion-agent">https://github.com/DerrickLinus/zoom-champion-agent</a></td>
-</tr>
-<tr>
-<td>9</td>
-<td>技术博客 · DevLog-Hub</td>
-<td><a href="https://github.com/DerrickLinus/DevLog-Hub">https://github.com/DerrickLinus/DevLog-Hub</a> · <a href="https://dlhblog.com/">https://dlhblog.com/</a></td>
-</tr>
-</tbody></table>
-<hr>
-<p><em>开源贡献部分的所有状态均以 upstream 的 PR / commit / issue 链接为准，可逐条复查。</em></p>
 
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="https://dlhblog.com/" target="_blank" rel="noopener">← DevLog Hub</a>
+    <button class="iconbtn" id="theme" type="button" aria-label="切换亮暗主题">☾</button>
+  </div>
+</header>
+
+<section class="hero wrap" id="hero"></section>
+
+<nav class="tabs" id="tabs" role="tablist" aria-label="作品集板块"><div class="wrap" id="tablist"></div></nav>
+
+<main id="main">
+  <section class="view wrap" id="view-projects" role="tabpanel" aria-label="项目">
+    <div class="pgrid" id="pgrid"></div>
+    <article class="detail" id="pdetail" hidden></article>
+  </section>
+  <section class="view wrap" id="view-oss" role="tabpanel" aria-label="开源贡献" hidden></section>
+  <section class="view wrap" id="view-awards" role="tabpanel" aria-label="获奖" hidden></section>
+</main>
+
+<footer><div class="wrap" id="foot"></div></footer>
+
+<div class="lb" id="lb" hidden>
+  <img id="lbimg" alt="">
+  <div class="cap" id="lbcap"></div>
+  <button class="iconbtn" type="button" id="lbclose" aria-label="关闭">×</button>
+</div>
+
+<noscript><div class="wrap"><p>本页需要启用 JavaScript 才能切换板块。</p></div></noscript>
+
+<script>
+/* ======================================================================
+ * 内容数据区：要增删条目，只改这里。
+ *
+ * 项目：往 projects 数组里加一个对象即可，字段含义见第一个项目的注释。
+ * 开源贡献：往 oss.groups 里对应分组的 items 加对象；
+ *   facts 是若干 [小标题, 内容] 对，内容可写 HTML（<code>、<a> 等）。
+ * 竞赛获奖：往 awards 数组里加对象。
+ * 媒体文件统一放在 portfolio/<项目目录>/ 和 portfolio/awards/ 下；
+ *   文件不存在时页面会自动显示占位块，放进文件后刷新即可。
+ * ====================================================================== */
+const GH = 'https://github.com/Tencent/WeKnora/';
+
+const DATA = {
+  owner: { name: '邓淋晖', github: 'https://github.com/DerrickLinus' },
+
+  projects: [
+    {
+      // slug：网址里的标识（#projects/slug），只用小写字母、数字、连字符
+      slug: 'mini-workbuddy',
+      title: 'mini-workbuddy',
+      status: { label: '搭建中', tone: 'warn' },
+      role: '独立开发', period: '进行中',
+      cover: 'portfolio/mini-workbuddy/cover.jpg',   // 列表卡片与详情页顶部的封面，建议 16:9
+      repo: 'https://github.com/DerrickLinus/mini-workbuddy',
+      summary: '（简介待补充）基于 AgentScope 从零搭建的本地智能助手。',
+      tags: ['Python', 'AgentScope'],
+      background: '<p class="todo">项目背景待补充。</p>',
+      intro: '<p class="todo">项目简介待补充。</p>',
+      tech: [],                                       // 核心技术：[名称, 说明]
+      figures: [],                                    // 核心技术部分的配图：{ src, cap, wide }
+      video: 'portfolio/mini-workbuddy/demo.mp4',
+      table: null                                     // 运行效果表格：{ head: [..], rows: [[..], ..] }
+    },
+    {
+      slug: 'zoo-champion-agent',
+      title: '山野游伴 · 动物园智能游伴 Agent',
+      status: { label: '可运行', tone: 'soft' },
+      role: '独立开发', period: '2026.07 – 2026.08',
+      cover: 'portfolio/zoo-champion-agent/cover.jpg',
+      repo: 'https://github.com/DerrickLinus/zoom-champion-agent',
+      summary: '进园抽一只动物盲盒当搭子，一句话生成专属游园路线、游中可动态调整，到馆由搭子智能讲解，整条路线还会变成一段边走边展开的故事。',
+      tags: ['Python', 'FastAPI', 'Qwen', 'NetworkX', 'React'],
+      background: '<p>南京红山森林动物园是国内少数不靠动物表演、以动物福利为经营底线的城市动物园。客流增长后，人力密集型讲解难以覆盖；园区真正有价值的内容（公众号文章、场馆讲解词、饲养员的日常记录）散落各处，游客难以深入体验。</p>',
+      intro: '<p class="lead">「山野游伴」是一位陪逛南京红山森林动物园的智能游伴 Agent：进园先抽一只动物盲盒当搭子，说一句话就能得到一条专属路线；走到哪，搭子就讲到哪；整条路线还会变成一段边走边展开的故事。</p>' +
+        '<p><strong>路线规划：</strong>游客说"我带着 3 岁孩子，只有 2 小时，怕晒，不想爬山，想看灵长类"，系统在园区地图上算出约束内的场馆顺序、每站停留时间、总里程，并解释为什么这样安排；游中说一句"累了"或"这个馆太挤了"，疲劳、饥饿、拥堵等 8 类事件会触发剩余路线的局部重规划，已经走过的点位不变。</p>' +
+        '<p><strong>动物盲盒：</strong>进园先领养一只动物搭子，狐獴、水獭、考拉、小熊猫、白脸僧面猴五种，各有自己的性格和说话方式。可以回答几个趣味问题，由系统匹配最合拍的一只；也可以直接开盲盒随机相遇。</p>' +
+        '<p><strong>智能讲解：</strong>到馆后由搭子以自己的口吻讲解，背后是基于园方公开资料的检索增强问答，支持语音提问与朗读；资料里没有的内容由本地知识库兜底。</p>' +
+        '<p><strong>故事与路线结合：</strong>每条路线都能生成一段专属故事。故事的章节数与路线节点数强制绑定，每一章属于哪个场馆由后端决定，模型只负责写内容，所以故事里不会出现路线之外的场馆。</p>' +
+        '<p><strong>核心设计主张：不让大模型编造路线。</strong>LLM 只负责它擅长的两件事：理解（将自然语言转换为结构化需求）与表达（解释、讲解、叙事）；流程调度由确定性 Orchestrator 状态机完成，路线在加权拓扑图上用 Dijkstra + 贪心插入计算。</p>',
+      tech: [
+        ['混合架构', 'LLM 负责理解（将自然语言转换为结构化需求）与表达（讲解、叙事）；流程调度由确定性 Orchestrator 状态机完成。'],
+        ['三层防幻觉', 'Qwen 抽取的结构化偏好依次经过 Pydantic 校验、POI 白名单过滤、正则规则兜底，从机制上消除非法场馆引用。'],
+        ['路线引擎', '园区导览图转写为 14 节点 / 20 边加权图（距离、坡度、遮荫、拥挤度），按偏好改写边代价，Dijkstra 求路径，贪心插入在时间预算下选馆排序，输出带推荐理由的方案。'],
+        ['事件驱动重规划', '游览 Session 跟踪位置、剩余时间、疲劳度；疲劳、饥饿、拥堵等 8 类事件触发剩余路线的局部重规划，已访问节点固定。'],
+        ['动物盲盒搭子', '四道趣味问题给五种动物打分，总分最高的是推荐搭子；不想答题可以直接开盲盒随机相遇。每只搭子一段人设提示词，问答和故事生成都带着它。'],
+        ['讲解与路线故事', '到馆用逐站讲解卡，自由提问由问答 Agent 基于官方知识片段回答；故事章节数与路线节点数绑定，节点归属由后端决定，模型只负责写内容。'],
+        ['降级能力', '拔掉 API Key 系统仍可运行：Qwen → 规则解析，百炼问答 → 本地知识库，TTS → 浏览器合成。']
+      ],
+      figures: [],
+      video: 'portfolio/zoo-champion-agent/demo.mp4',
+      table: {
+        head: ['维度', '实测结果'],
+        rows: [
+          ['意图解析准确率', '24 条中文口语评测集：Qwen <strong>100%（24/24）</strong>；规则兜底 54.2%'],
+          ['路线规划延迟', 'P50 <strong>3.2ms</strong> / P95 3.9ms（180 次 × 3 组偏好画像，含 HTTP 往返）'],
+          ['约束回归测试', '9 项全绿（时间预算不超限、必去保留、避开生效、非法 POI 拦截、重规划保留已访问节点等），0.4s'],
+          ['事件重规划延迟', 'P50 <strong>3.6ms</strong> / P95 4.0ms（40 次）'],
+          ['游中动态调整', '疲劳、饥饿、提前离园、拥堵等 <strong>8 类事件触发剩余路线局部重规划</strong>，固定已访问节点'],
+          ['讲解与语音', '</strong>4 套差异化 persona 游伴</strong>，知识片段检索注入 + 语音提问与朗读'],
+          ['降级能力', '<strong>拔掉 API Key 系统照样能跑</strong>：Qwen → 规则解析、百炼问答 → 本地知识库、TTS → 浏览器合成'],
+          ['前端', 'React 移动端高保真原型，11 个页面、5 个动物搭子角色、NPC 任务与印章体系']
+        ]
+      }
+    },
+    {
+      slug: 'devlog-hub',
+      title: 'DevLog-Hub · 个人技术博客',
+      status: { label: '已上线', tone: 'soft' },
+      role: '独立开发', period: '2026.08',
+      cover: 'portfolio/devlog-hub/cover.jpg',
+      repo: 'https://github.com/DerrickLinus/DevLog-Hub',
+      demo: 'https://dlhblog.com/',
+      summary: '3 天从脚手架到上线的个人技术博客：技术文章、系列教程、资源收藏与项目展示，纯静态、默认零 JS。',
+      tags: ['Astro 5', 'TypeScript', 'Tailwind', 'Pagefind', 'Vercel'],
+      background: '<p>想把学习笔记、系列教程和项目沉淀到一个自己可控的站点上，同时验证一件事：以 AI 为开发主力、人负责需求定义、技术选型与验收把关，能否在几天内交付一个可上线的完整网站。</p>',
+      intro: '<p class="lead">承载技术文章、系列教程、资源收藏与项目展示四个板块。支持 Markdown 写作与 Content Collections 类型安全、亮暗主题、Pagefind 中文全文搜索、Giscus 评论、RSS 订阅、KaTeX 公式与 Shiki 双主题代码高亮；纯静态输出、默认零 JS。</p><p>过程沉淀为 Vibe Coding 系列复盘文章：实践"需求分析 → 实施计划文档 → 分阶段实施验证 → 问题反馈"的 AI 开发流程，并输出了部署方案与运维手册。</p>',
+      tech: [
+        ['静态架构', 'Astro 5 + TypeScript + Tailwind，纯静态输出，默认零 JS。'],
+        ['内容管理', 'Markdown 写作，Content Collections 提供类型安全。'],
+        ['搜索与互动', 'Pagefind 中文全文搜索（纯静态索引）、Giscus 评论、RSS 订阅、Umami 统计。'],
+        ['排版', 'KaTeX 公式、Shiki 双主题代码高亮、阅读时长、粘性目录，亮暗双主题。'],
+        ['AI 辅助开发', '以 Claude Code + GLM 为开发主力，本人负责需求定义、技术选型与验收把关。']
+      ],
+      figures: [],
+      video: 'portfolio/devlog-hub/demo.mp4',
+      table: {
+        head: ['项目', '说明'],
+        rows: [
+          ['开发周期', '<strong>3 天</strong>从脚手架到全功能上线（2026.08.19 – 08.21）'],
+          ['内容板块', '<strong>4 个</strong>：技术文章、系列教程、资源收藏、项目展示'],
+          ['页面体积', '默认加载 <strong>0 个 JS</strong>，纯静态输出，Lighthouse 表现友好'],
+          ['主题', '亮 / 暗双主题，跟随系统，可手动切换'],
+          ['部署', 'Vercel 自动部署，自定义域名 dlhblog.com']
+        ]
+      }
+    },
+    {
+      slug: 'shortwave',
+      title: '智能语义宽带短波图传系统',
+      status: { label: '研电赛华北赛区一等奖', tone: 'ok' },
+      role: '队长 / 第一负责人', period: '2025.03 – 2025.07',
+      cover: 'portfolio/shortwave/setup.jpg',
+      summary: '基于深度学习的端到端语义图传系统，解决短波信道低信噪比下的“悬崖效应”，基于 USRP B210 完成端到端真实无线传输验证。',
+      tags: ['PyTorch', 'CBJSCC', 'OFDM', 'USRP B210', 'Gradio'],
+      related: { label: '获奖信息 →', href: '#awards' },
+      background: '<p>短波靠电离层反射实现远距离无中继传输，是灾情中其他链路全部中断时的保底手段，但带宽窄、信噪比低，历来只承载语音和短报文；灾情评估又恰恰需要图像这类高价值信息。</p><p>传统的"信源编码 + 信道编码"分离方案追求"无差错地传输每一个比特"，一张高清图片在窄带短波上要传很久；强信道编码带来大量冗余，一旦误码率超过纠错门限，图像会出现大面积马赛克甚至无法解码，即<strong>悬崖效应</strong>。现有联合信源信道编码（JSCC）研究虽缓解了这一问题，但普遍依赖回传信道状态信息（CSI）；且多数工作停留在理想信道仿真，缺少真实信道的系统验证。</p>',
+      intro: '<p class="lead">针对短波应急通信中传输图像的难题，设计并实现了一套基于语义通信的端到端图传系统：放弃"逐比特无差错"的传统目标，用信道不可知的联合信源信道编码（CBJSCC）把图像编码为直接上信道的符号，只传输视觉语义；信道越差图像平滑变差，极限条件下仍保住核心语义，而不是突然失败。</p><p>模型不依赖信道状态信息反馈，天然适配"一对多"应急广播。系统将 AI 编码符号流与 OFDM 基带、软件无线电射频链路对接，并在真实无线信道中完成了端到端验证。</p>',
+      tech: [
+        ['CBJSCC 编解码器', '信道不可知的联合信源信道编码：在多样化信道条件下端到端训练，让网络自主学习信道特性，推理时无需信道反馈。IRAB 残差模块（先扩维、注意力增强、再压缩）降低计算复杂度，ESA 空间注意力关注信息量更大的区域，ACMix 自注意力兼顾卷积的局部提取与自注意力的全局依赖。'],
+        ['优雅降级', '不依赖瞬时信噪比即可解码，图像质量随信道条件平滑变化而非阶梯式失效；不同距离的接收端信噪比各不相同，恰好适配“一对多”应急广播场景。'],
+        ['OFDM 基带', '1024 子载波、20kHz 带宽对抗短波多径与频率选择性衰落：发送端 IFFT 调制、加循环前缀、DPD 预补偿功放非线性；接收端帧 / 载波 / 采样三同步、去循环前缀、FFT、导频信道估计与频域均衡，输出均衡符号供解码器重建。'],
+        ['系统实现', 'PyTorch 训练与仿真（AWGN、慢瑞利衰落信道）；Python（Gradio）前端并行控制 USRP B210 的发送与接收流程。']
+      ],
+      figures: [
+        { src: 'portfolio/shortwave/arch.png', cap: '系统结构与编解码器设计', wide: true },
+      ],
+      video: 'portfolio/shortwave/demo.mp4',
+      table: {
+        head: ['环节', '内容与结果'],
+        rows: [
+          ['训练与仿真', 'PyTorch 训练 200 epochs（ImageNet 训练集、Kodak 测试集），MSE + 感知损失联合优化；在 AWGN 与慢瑞利衰落信道下评估 PSNR / SSIM'],
+          ['PSNR 对比', '1/6 速率、慢瑞利衰落信道：SNR 0–20 dB 区间领先 ADJSCC <strong>约 1–2.5 dB</strong>；<strong>−5 dB</strong> 低信噪比下仍可重建'],
+          ['系统集成', 'AI 编码符号流对接 OFDM 基带处理：<strong>1024</strong> 子载波、<strong>20kHz</strong> 信号带宽；Python（Gradio）前端并行控制发送与接收流程'],
+          ['硬件验证', '基于 USRP B210 软件无线电平台<strong>首次完成端到端真实无线传输验证</strong>，验证高 / 中 / 低信噪比下的<strong>渐进式重建</strong>'],
+          ['获奖', '第二十届中国研究生电子设计竞赛<strong>华北赛区一等奖</strong>，担任队长']
+        ]
+      }
+    }
+  ],
+
+  oss: {
+    repo: { name: 'Tencent/WeKnora', url: 'https://github.com/Tencent/WeKnora' },
+    stars: '38k+ stars',
+    intro: '腾讯开源的大模型知识管理框架，面向企业级文档理解、语义检索与智能推理场景。',
+    summary: '背景：在使用 WeKnora 接入 GLM、DeepSeek 等模型时遇到问题，共提交 4 个 Issue（均已修复关闭）、3 个 PR（2 个合并），并在 3 个上游 PR 下提供真机验证。',
+    story: {
+      title: '主线：多模型 Agent Harness 故障排查',
+      text: '核心：同一套 ReAct agent，Qwen 一切正常；换上 GLM-5.3 不出答案或思考死循环，换上 DeepSeek-V4.1-Flash 反复从头渲染直到浏览器卡死。结论不是"智能体没针对模型调优"，而是 <strong>harness 的工程缺陷被特定模型的行为触发</strong>。共定位 5 类 harness 故障、9 个根因点，另有 2 个构建类问题。',
+      layers: [
+        ['模型适配层', ['思考档位虚报', '无智谱适配']],
+        ['Agent 引擎', ['reasoning 回传', '卡死检测失效', '截断后续写']],
+        ['重试与事件 / 前端渲染', ['答案跨轮堆叠', '重试无撤回', '每帧全文重解析']]
+      ]
+    },
+    groups: [
+      {
+        key: 'merged', title: '我合并的 PR', note: '以本人名义合入上游 main',
+        items: [
+          {
+            key: 'pr-3552',
+            title: 'generic 模型行虚报思考档位，线上被静默丢弃',
+            summary: '界面提供六档思考强度，发到线上的请求却只有一个布尔，六档都没生效，且没有任何一方报错。',
+            role: { label: '作者', tone: 'ok' }, status: { label: 'merged', tone: 'soft' },
+            facts: [
+              ['现象', '思考强度选"极低"，4096 预算被思考烧尽，只输出一个"我"字；选"高"，耗时和思考轮数与"极低"几乎一样。没有错误，没有异常栈，只是行为和配置对不上。'],
+              ['根因', '能力声明层 <code>Capabilities()</code> 对 generic 行按"缺少 key = 支持"的语义返回六档，而请求编码层 <code>applyThinking</code> 只能表达一个 <code>enable_thinking</code> 布尔，档位在编码时被整个丢弃。'],
+              ['上游结果', 'squash 合并进上游 main（<code>a9d71038</code>，4 文件 +114 行），配套 issue #3551 自动关闭；同一 issue 下的 #3628 被维护者以 <em>Closing in favour of #3552</em> 关闭。'],
+              ['我的角色与证据', '四层取证：行为 A/B → UI 请求预览 → wire 层请求体逐字节对比 → 同 url / key 的 provider 对照实验。先红后绿 4 个测试；review 轮响应维护者指出的 opt-in 组合不一致并当日修复；解上游三包重构冲突时选 merge 而非 rebase，保留 review 定位。']
+            ],
+            links: [
+              { label: 'PR #3552', url: GH + 'pull/3552' },
+              { label: 'Issue #3551', url: GH + 'issues/3551' },
+              { label: '完整失败分析 ↗', url: 'https://dlhblog.com/agent-failure-analysis.html' }
+            ]
+          },
+          {
+            key: 'pr-4123',
+            title: 'compose 构建的 app 镜像版本元数据缺失',
+            summary: '从源码构建后，系统信息页里 app 的版本、commit、构建时间全是 unknown，同批构建的前端却正常。',
+            role: { label: '作者', tone: 'ok' }, status: { label: 'merged', tone: 'soft' },
+            facts: [
+              ['现象', '<code>docker compose up -d --build</code> 之后，app 的 version、commit_id、build_time、go_version 全部显示 unknown，前端显示正常。'],
+              ['根因', '前端在 vite 构建时直接读 <code>package.json</code>，不依赖外部环境；后端版本回退链是 <code>git describe</code> → 环境变量 → <code>"unknown"</code>，而 <code>.git</code> 被 <code>.dockerignore</code> 排除，compose 的 <code>build.args</code> 又从未透传四个版本参数。'],
+              ['上游结果', '由维护者合并进 main（<code>6520c19f</code>，5 文件 +36 / −14）。'],
+              ['我的角色与证据', '<code>build.args</code> 补传四个版本参数（默认空，零行为变更）、导出脚本泛化并复用版本脚本、Makefile 回退链补读 VERSION。静态检查、单测与端到端（构建两个测试镜像后核对二进制）三重验证。']
+            ],
+            links: [{ label: 'PR #4123', url: GH + 'pull/4123' }]
+          }
+        ]
+      },
+      {
+        key: 'issues', title: '我报告的 Issue', note: '均已被上游修复关闭',
+        items: [
+          {
+            key: 'issue-3383',
+            title: '智能推理回答跨轮重复渲染（前端种子继承）',
+            summary: '答到第三点又从第一点开始，循环多次后浏览器卡死。',
+            role: { label: '报告者', tone: 'soft' }, status: { label: 'closed · 已修复', tone: 'soft' },
+            facts: [
+              ['现象', 'ReAct agent 的回答反复从头渲染，内容成倍膨胀，长回答页面无响应。'],
+              ['根因', '每轮新 answer 事件创建时，如果旧答案还没被撤回，会把当前全部未撤回文本复制进新事件再追加，内容近指数膨胀，"内容 = 未撤回事件的拼接"这条不变量被破坏；叠加每帧全文 markdown 重解析，主线程饱和。'],
+              ['上游结果', 'hata33 的修复 PR #3386 与本人方案逐字符一致，由维护者合并（<code>30171451</code>）。'],
+              ['我的角色与证据', '报告者 + 独立验证者。给出不依赖模型的确定性复现（<code>answer(r1)</code> → 无 tool_call → <code>answer(r2)</code>）、根因代码与 <code>git log -S</code> 考古；发现同方案 PR 后不提重复 PR，改做 A/B 对照（卸下修复 5/5 堆叠，装回修复 0 次复制）与守卫日志取证，归因被作者写进 PR 描述。']
+            ],
+            links: [
+              { label: 'Issue #3383', url: GH + 'issues/3383' },
+              { label: '修复 PR #3386', url: GH + 'pull/3386' }
+            ]
+          },
+          {
+            key: 'issue-3509',
+            title: '快速问答对始终思考模型静默空答案',
+            summary: '界面显示"引用了 2 篇文档"后没有答案，也没有报错。',
+            role: { label: '报告者', tone: 'soft' }, status: { label: 'closed · 已修复', tone: 'soft' },
+            facts: [
+              ['现象', '检索完成、引用正常，然后答案不生成，或只有标题加几行字。日志干净，没有任何错误。'],
+              ['根因', '思考与正文共享同一个很小的完成预算（1024），思考烧光预算后 <code>finish_reason=length</code>、答案为空，而这条链路对 length 零检测，照常标记完成。'],
+              ['上游结果', '社区贡献者按 issue 规格实现 PR #3515（检测截断、给兜底文案、写入截断标记），当日由维护者合并（<code>78d7d862</code>）。'],
+              ['我的角色与证据', '报告者：issue 带根因链和 A/B 证据（思考强度"自动"时零答案，改"低"后答案完整，证明原因是预算乘以强度超限）。合并后完成真机验证（兜底文案出现、<code>truncated:true</code> 落库）与 diff 复审。']
+            ],
+            links: [
+              { label: 'Issue #3509', url: GH + 'issues/3509' },
+              { label: '修复 PR #3515', url: GH + 'pull/3515' }
+            ]
+          },
+          {
+            key: 'issue-3551',
+            title: 'generic 行虚报思考档位，wire 层静默丢弃',
+            summary: '由本人提交的 PR #3552 修复，详见上方"我合并的 PR"。',
+            role: { label: '报告者', tone: 'soft' }, status: { label: 'closed · 已修复', tone: 'soft' },
+            facts: [
+              ['现象', '六档思考强度选择器工作正常，请求正常返回，但任何一档都不生效。'],
+              ['根因', '能力声明层虚报了编码层表达不了的档位（展开见 PR #3552）。'],
+              ['上游结果', 'PR #3552 合并后自动关闭。维护者关闭 #2983 时，把"通用 provider 的剩余兼容问题"指向了本 issue。'],
+              ['我的角色与证据', '报告者 + 作者。issue 附三层证据（UI 已传入 / wire 请求体逐字节相同 / 模型输出逐字相同）、原始请求体 dump 与 provider 对照实验。']
+            ],
+            links: [
+              { label: 'Issue #3551', url: GH + 'issues/3551' },
+              { label: '修复 PR #3552', url: GH + 'pull/3552' }
+            ]
+          },
+          {
+            key: 'issue-4082',
+            title: '默认镜像源导致国内源码构建必失败',
+            summary: '按 README 用默认配置构建 app 镜像，apt 报证书校验失败。',
+            role: { label: '报告者', tone: 'soft' }, status: { label: 'closed · 已修复', tone: 'soft' },
+            facts: [
+              ['现象', '默认 <code>.env</code>（<code>APK_MIRROR_ARG=mirrors.tencent.com</code>）下执行 <code>docker compose up -d --build</code>，app 镜像在 browserskill 阶段失败，apt 报 <code>Certificate verification failed</code>。'],
+              ['根因', '三步链条：该阶段的基础镜像 <code>node:24-bookworm-slim</code> 没有预装 <code>ca-certificates</code>；默认 apt 源是明文 http、不需要证书，缺陷被默认配置掩盖；换源脚本只替换主机名、保留 http，而腾讯镜像对 http 返回 302 跳到 https，无证书时 TLS 验证必败。'],
+              ['上游结果', '#4104（换源前先用原始源装 CA 证书，1 文件 6 行）被合并并关闭本 issue，诊断被完整沿用。'],
+              ['我的角色与证据', '报告者 + 规格提供者：三步根因链，附各镜像站 http 直连实测表。同时提交的修复 PR #4085（把默认源换成 aliyun）未合并：它只覆盖用默认配置的用户，上游选择了修在缺陷所在的 Dockerfile 上。']
+            ],
+            links: [
+              { label: 'Issue #4082', url: GH + 'issues/4082' },
+              { label: '修复 PR #4104', url: GH + 'pull/4104' },
+              { label: 'PR #4085（未合并）', url: GH + 'pull/4085' }
+            ]
+          }
+        ]
+      },
+      {
+        key: 'verified', title: '我参与验证的 PR', note: '他人实现，本人提供真实链路验证',
+        items: [
+          {
+            key: 'pr-3386',
+            title: '#3386 新 answer 事件不再继承旧轮文本',
+            summary: 'Issue #3383 的上游修复，与本人方案逐字符一致。',
+            role: { label: '独立验证者', tone: 'soft' }, status: { label: 'merged', tone: 'soft' },
+            facts: [
+              ['这个 PR 做了什么', '收窄前端种子条件：只有在没有任何其他未撤回 answer 事件时才继承已有文本，恢复"内容 = 未撤回事件拼接"的不变量。'],
+              ['我的验证', 'A/B 对照：卸下修复 5 次全部堆叠，装回修复 0 次复制。守卫日志：最恶劣场景（连续 3 轮无工具调用、38,512 字符旧文）内容线性增长，旧代码同场景会逐轮翻倍。残留症状的三路归因被作者写入 PR 描述。']
+            ],
+            links: [{ label: 'PR #3386', url: GH + 'pull/3386' }]
+          },
+          {
+            key: 'pr-3470',
+            title: '#3470 重建 vendor 集成层',
+            summary: '厂商差异从代码分支变成数据，GLM-5.3 的"关闭"映射为不发字段。',
+            role: { label: '真机验证者', tone: 'soft' }, status: { label: 'merged', tone: 'soft' },
+            facts: [
+              ['这个 PR 做了什么', '用 protocol × catalog × vendor 三层重建模型接入：每家厂商一张事实表，记录思考开关的形状、强度档位、哪些模型不能关闭思考。'],
+              ['我的验证', '本地复现智谱 1210 报错，并用官方 API 五组 curl 定参，独立推导出"off 不发字段、永不发 disabled"的设计，与上游实现一致。真机验证目录命中、映射生效；并指出存量模型行 provider=generic 时不命中厂商目录的迁移陷阱，后来延伸为 issue #3551。']
+            ],
+            links: [{ label: 'PR #3470', url: GH + 'pull/3470' }]
+          },
+          {
+            key: 'pr-3515',
+            title: '#3515 让截断的快速答案可见',
+            summary: 'Issue #3509 的上游实现。',
+            role: { label: 'post-merge 验证', tone: 'soft' }, status: { label: 'merged', tone: 'soft' },
+            facts: [
+              ['这个 PR 做了什么', '检测预算截断，给用户可见的兜底文案，并把截断标记写入持久层。'],
+              ['我的验证', 'GLM-5.3 官方直连下验证全链路生效：兜底文案出现、<code>truncated:true</code> 落库。diff 复审指出兜底路径当时没有同款检测、兜底文案与 agent 路径不一致，两处其后均被上游处理。']
+            ],
+            links: [{ label: 'PR #3515', url: GH + 'pull/3515' }]
+          }
+        ]
+      },
+      {
+        key: 'located', title: '仅定位，未提交上游', note: '有分析结论，但没有形成上游记录', muted: true,
+        items: [
+          {
+            key: 'loc-replay',
+            title: 'reasoning 原文无条件回传，放大思考死循环',
+            summary: '思考过程反复"盘点材料"，同一内容以细微差异重复 7 次以上，烧满 50 轮迭代。',
+            role: { label: '仅定位', tone: 'muted' }, status: { label: '未提交', tone: 'muted' },
+            facts: [
+              ['根因', '四个机制叠加：每轮思考被回传给所有厂商（本为 DeepSeek 设计）；压缩的"保留最近内容"窗口恰好保护了尾部的思考；卡死检测识别不出细微差异；严格的引用协议诱导模型无限核对。'],
+              ['上游现状', '#3470 把回传做成厂商级开关、思考强度可控之后，症状消失。智谱服务端默认会剥离回传的 reasoning，回传只白付请求 token，属维护者的有意取舍。'],
+              ['我的角色', '读思考原文取证并归纳四个机制，推导出"按厂商决定是否回传"的方案；核实上游已建好后判定本地方案过时，不提重复 issue。']
+            ],
+            links: [{ label: 'PR #3470', url: GH + 'pull/3470' }]
+          },
+          {
+            key: 'loc-stall',
+            title: '卡死检测要求逐字节相同，对细微差异重复失效',
+            summary: '检测要本轮正文与上一轮完全相同才计数，而每轮重新总结总有差异，永不触发。',
+            role: { label: '仅定位', tone: 'muted' }, status: { label: '未提交', tone: 'muted' },
+            facts: [
+              ['根因', '两个盲区：重复内容检测要求逐字节相同才计数，连续 2 次才强制结束；纯思考烧完预算（正文为空）时，检测被整个跳过——看起来在卡死的场景恰好是检测的盲区。'],
+              ['上游现状', '#3449 让空正文也计入重复检测，补上了第二个盲区；相似度判断部分仍缺失。'],
+              ['我的角色', '定位两个盲区并写入故障排查笔记。']
+            ],
+            links: [{ label: 'PR #3449', url: GH + 'pull/3449' }]
+          },
+          {
+            key: 'loc-truncate',
+            title: '截断答案"续写"，但前半部分丢失',
+            summary: '长答案写到中途停下，下一轮模型自发"补全剩余内容"，用户只看得到后半段。',
+            role: { label: '仅定位', tone: 'muted' }, status: { label: '未提交', tone: 'muted' },
+            facts: [
+              ['根因', '预算截断（<code>finish_reason=length</code>）不算自然停止，半截答案进了消息历史，模型下一轮自然续写；但前端和持久层把第一轮答案当成工具调用前的"前言"丢弃。模型看得到前半部分，用户看不到。'],
+              ['上游现状', '#3449 以"终止本轮 + 截断提示 + 持久化截断标记"覆盖；另一种"续写并保留前半段"的方案（#3106）未被采用。'],
+              ['我的角色', '定位完整机制链；"没刷新也缺开头"与"刷新后丢开头"同源的归因写在 #3386 的验证评论里，并作为第三方现场报告 #3362 的关联佐证。']
+            ],
+            links: [
+              { label: 'PR #3449', url: GH + 'pull/3449' },
+              { label: 'Issue #3362', url: GH + 'issues/3362' }
+            ]
+          },
+          {
+            key: 'loc-retry',
+            title: '流式重试无撤回语义，叠加每帧全文重解析',
+            summary: '重试后答案从头重打、出现跳点；渲染成本随内容膨胀逼近立方级。',
+            role: { label: '仅定位', tone: 'muted' }, status: { label: '未提交', tone: 'muted' },
+            facts: [
+              ['根因', '流停顿看门狗、预算截断、空答案重试都用新的事件 ID 把整轮内容重发，旧内容没有任何撤回信号；前端打字机的目标长度变短就归零重打，60fps 每帧对全文做 markdown 解析、净化、正则预处理与 DOM diff。'],
+              ['上游现状', '重发链未修；#3449 消除了最主要的触发源（截断续写），#3386 消除了指数膨胀，现场规模大幅缩小。'],
+              ['我的角色', '定位重发链与事件 ID 语义缺口，并把渲染成本量化为"内容增长 × 每帧成本"的乘法关系。']
+            ],
+            links: [{ label: 'PR #3449', url: GH + 'pull/3449' }]
+          }
+        ]
+      }
+    ]
+  },
+
+  awards: [
+    {
+      // cert：证书图片路径；文件不存在时显示占位块
+      slug: 'geds2025', date: '2025-07',
+      name: '第二十届中国研究生电子设计竞赛', rank: '华北赛区一等奖', tier: 1,
+      role: '队长',
+      work: '', contrib: '', project: null,
+      contrib: '方案设计、核心代码开发、搭建收发链路、系统测试调优、产出技术论文',
+      project: 'shortwave',
+      cert: 'portfolio/awards/geds2025.png'
+    },
+    {
+      slug: 'datang2025', date: '2025-07',
+      name: '第十二届大唐杯信息通信技术大赛（研究生组）', rank: '北京赛区一等奖', tier: 1,
+      role: '队长',
+      work: '', contrib: '', project: null,
+      note: '围绕 5G 等移动通信技术，考察无线空口与网络优化的原理掌握、仿真实践和工程应用能力',
+      cert: 'portfolio/awards/datang2025.jpg'
+    },
+    {
+      slug: 'lanqiao2025', date: '2025-05',
+      name: '第十六届蓝桥杯 Python 程序设计（研究生组）', rank: '北京赛区三等奖', tier: 3,
+      role: '个人参赛',
+      work: '', contrib: '', project: null,
+      note: '面向高校大学生的程序设计竞赛，考察算法设计与编程实现能力',
+      cert: 'portfolio/awards/lanqiao2025.jpg'
+    },
+    {
+      slug: 'mcm2023', date: '2023-03',
+      name: '2023 年美国大学生数学建模竞赛', rank: 'Honorable Mention（二等奖）', tier: 2,
+      role: '编程手',
+      work: '', 
+      contrib: '数据清洗与处理、编程实现数学分析模型及 BP 神经网络、结果可视化、撰写论文', 
+      project: null,
+      cert: 'portfolio/awards/mcm2023.jpg'
+    },
+    {
+      slug: 'cmc2023', date: '2023-03',
+      name: '第十四届全国大学生数学竞赛（非数学类）', rank: '全国总决赛三等奖', tier: 3,
+      role: '个人参赛',
+      work: '', contrib: '', project: null,
+      note: '面向高校大学生的数学基础学科竞赛，考察高等数学、线性代数等课程的综合运用与解题能力',
+      cert: 'portfolio/awards/cmc2023.jpg'
+    },
+    {
+      slug: 'internetplus2022', date: '2022-08',
+      name: '第八届"互联网+"大学生创新创业大赛', rank: '北京赛区三等奖', tier: 3,
+      role: '核心成员',
+      work: '', 
+      contrib: '负责项目的市场调研、商业计划书撰写及路演展示', 
+      project: null,
+      cert: 'portfolio/awards/internetplus2022.jpg'
+    }
+  ],
+  // 获奖页的其余三个分类，排版与竞赛获奖一致。
+  // 每项：date 日期；name 名称；tag 名称后的强调文字（可省）；fields 条目 [名称, 内容]；cert 证书图片路径
+  awardMore: [
+    {
+      title: '开源学习',
+      items: [
+        { date: '2025-04', name: 'Datawhale AI4S 新能源赛道', fields: [['比赛','第三届“世界科学智能大赛”新能源赛道'],['证书','优秀学习者']], cert: 'portfolio/awards/datawhale-ai4s.jpg' },
+        { date: '2024-08', name: 'Datawhale AIGC 风格故事挑战赛', fields: [['证书', '结营证书']], cert: 'portfolio/awards/datawhale-aigc.jpg' },
+        { date: '2024-08', name: 'Datawhale 大模型技术', fields: [['比赛','第二届“世界科学智能大赛”逻辑推理赛道'],['证书','结营证书']], cert: 'portfolio/awards/datawhale-large-model.jpg' }
+      ]
+    },
+    {
+      title: '奖学金',
+      items: [
+        { date: '2025-12', name: '校一等奖学金', fields: [['阶段', '硕士研究生阶段']], cert: 'portfolio/awards/scholarship-cuc-2026.png' },
+        { date: '2025-12', name: '华创高科研究生奖学金', fields: [['阶段', '硕士研究生阶段'],['说明', '企业赞助奖学金']], cert: 'portfolio/awards/scholarship-huachuang.jpg' },
+        { date: '2023-12', name: '中央广播电视总台奖学金', fields: [['阶段', '大学本科阶段']], cert: 'portfolio/awards/scholarship-cmg.jpg' },
+        { date: '2022-12', name: '校一等奖学金', fields: [['阶段', '大学本科阶段']], cert: 'portfolio/awards/scholarship-cuc-2022.jpg' },
+        { date: '2022-12', name: '校单项奖学金', fields: [['阶段', '大学本科阶段']], cert: 'portfolio/awards/scholarship-cuc-2022-single.jpg' },
+      ]
+    },
+    {
+      title: '荣誉称号',
+      items: [
+        { date: '2024-06', name: '2024 届北京市优秀毕业生', fields: [['级别', '北京市级']], cert: 'portfolio/awards/honor-bj-graduate-2024.jpg' },
+        { date: '2022-12', name: '首都大学生社会实践优秀团队', fields: [['级别', '北京市级'], ['角色', '中国传媒大学小白杨支教队 财务组长'], ['核心贡献', '负责物资购买、清点与财务报销，并参与多门课程的授课']], cert: 'portfolio/awards/honor-practice-team-2022.jpg' },
+        { date: '2022-12', name: '校三好学生', fields: [['级别', '校级']], cert: 'portfolio/awards/honor-sanhaosheng-2022.jpg' },
+        { date: '2021-12', name: '校三好学生', fields: [['级别', '校级']], cert: 'portfolio/awards/honor-sanhaosheng-2021.jpg' },
+        { date: '2021-12', name: '校优秀学生干部', fields: [['级别', '校级']], cert: 'portfolio/awards/honor-cadre-2021.jpg' },
+        { date: '2021-12', name: '优秀团学干部', fields: [['级别', '团委']], cert: 'portfolio/awards/honor团学干部-2021.jpg' }
+      ]
+    },
+    {
+      title: '体育竞赛',
+      items: [
+        { date: '2021-12', name: '首都大学生五人制足球联赛', fields: [['名次', '北京市第四名'],['角色','副队长、前锋']], cert: 'portfolio/awards/honor-football-2021.jpg' },
+        { date: '2021-12', name: '首都大学生足球联赛（女子乙组）', fields: [['名次', '北京市第五名'],['角色','副队长、前锋']], cert: 'portfolio/awards/honor-football-2021-2.jpg' },
+        { date: '2020-12', name: '首都大学生足球联赛（女子乙组）', fields: [['名次', '北京市第五名'],['角色','副队长、前锋']], cert: 'portfolio/awards/honor-football-2020-3.jpg' }
+      ]
+    }
+  ]
+};
+
+/* ======================================================================
+ * 以下为渲染与交互逻辑，一般不需要改
+ * ====================================================================== */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// 图片不存在时显示占位块（放进文件后刷新即可）
+window.__ph = function (img) {
+  const d = document.createElement('div');
+  d.className = 'ph';
+  d.innerHTML = '<span><b>图片占位</b><code>' + esc(img.dataset.src || '') + '</code></span>';
+  img.replaceWith(d);
+};
+function img(src, alt, cls) {
+  if (!src) return '<div class="ph"><span><b>图片占位</b></span></div>';
+  return '<img' + (cls ? ' class="' + cls + '"' : '') + ' src="' + esc(src) + '" alt="' + esc(alt || '') + '" loading="lazy" data-src="' + esc(src) + '" onerror="__ph(this)">';
+}
+const badge = b => '<span class="badge ' + (b.tone || '') + '">' + esc(b.label) + '</span>';
+const tags = a => '<div class="tags">' + a.map(t => '<span class="tag">' + esc(t) + '</span>').join('') + '</div>';
+
+// 封面：绝对定位铺满父容器，缺图时占位块也铺满
+function coverHTML(src) {
+  if (!src) return '<div class="ph"><span><b>封面占位</b></span></div>';
+  return '<img class="fill" src="' + esc(src) + '" alt="" loading="lazy" data-src="' + esc(src) + '" onerror="__ph(this)">';
+}
+
+/* ---------- 首屏 ---------- */
+(function () {
+  const o = DATA.owner;
+  $('#hero').innerHTML = '<h1 class="name">' + esc(o.name) +
+    '<a class="gh" href="' + esc(o.github) + '" target="_blank" rel="noopener">GitHub ↗</a></h1>';
+  $('#foot').textContent = '开源贡献的状态以 GitHub 为准（2026-11 核对）· © ' + new Date().getFullYear() + ' ' + o.name;
+})();
+
+/* ---------- 顶部板块卡片 ---------- */
+const nMerged = DATA.oss.groups[0].items.length, nIssues = DATA.oss.groups[1].items.length;
+const TABS = [
+  { id: 'projects', t: '项目', n: DATA.projects.length + ' 个', d: 'Agent 应用 · 全栈 · 硬件' },
+  { id: 'oss', t: '开源贡献', n: nIssues + ' Issue · ' + nMerged + ' PR 合并', d: 'Tencent/WeKnora 上游贡献' },
+  { id: 'awards', t: '获奖', n: (DATA.awards.length + DATA.awardMore.reduce((s, g) => s + g.items.length, 0)) + ' 项', d: '竞赛 · 荣誉 · 奖学金 · 开源学习' }
+];
+$('#tablist').innerHTML = TABS.map(t =>
+  '<button class="tab" role="tab" type="button" id="tab-' + t.id + '" aria-controls="view-' + t.id + '" aria-selected="false" data-tab="' + t.id + '">' +
+  '<span class="t">' + esc(t.t) + '</span><span class="n">' + esc(t.n) + '</span><span class="d">' + esc(t.d) + '</span></button>'
+).join('');
+
+/* ---------- 项目：总览与详情 ---------- */
+function projectCard(p) {
+  return '<a class="pcard" href="#projects/' + p.slug + '">' +
+    '<div class="cover">' + coverHTML(p.cover) + badge(p.status) + '</div>' +
+    '<div class="body"><h3>' + esc(p.title) + '</h3><p class="sum">' + esc(p.summary) + '</p>' + tags(p.tags) +
+    '<div class="foot"><span class="more">查看详情 →</span></div></div></a>';
+}
+
+function projectDetail(p, i) {
+  const n = DATA.projects.length;
+  const prev = DATA.projects[(i - 1 + n) % n], next = DATA.projects[(i + 1) % n];
+  const links = [];
+  if (p.repo) links.push('<a href="' + esc(p.repo) + '" target="_blank" rel="noopener">GitHub ↗</a>');
+  if (p.demo) links.push('<a href="' + esc(p.demo) + '" target="_blank" rel="noopener">在线访问 ↗</a>');
+  if (p.related) links.push('<a href="' + esc(p.related.href) + '">' + esc(p.related.label) + '</a>');
+
+  let h = '<button class="back" type="button" onclick="location.hash=\'#projects\'">← 返回项目列表</button>' +
+    '<h2>' + esc(p.title) + '</h2>' +
+    // 第一行：状态、角色与时间、GitHub 等链接；第二行：技术栈单独一行
+    '<div class="meta">' + badge(p.status) + '<span>' + esc(p.role) + ' · ' + esc(p.period) + '</span>' + links.join('') + '</div>' +
+    '<div class="meta">' + tags(p.tags) + '</div>' +
+    '<div class="banner">' + coverHTML(p.cover) + '</div>';
+
+  h += '<section class="dsec"><h3><span class="num">01</span>项目背景</h3>' + p.background + '</section>';
+  h += '<section class="dsec"><h3><span class="num">02</span>项目简介</h3>' + p.intro + '</section>';
+  h += '<section class="dsec"><h3><span class="num">03</span>核心技术</h3>' +
+    (p.tech.length ? '<dl class="tech">' + p.tech.map(t => '<dt>' + esc(t[0]) + '</dt><dd>' + esc(t[1]) + '</dd>').join('') + '</dl>' : '<p class="todo">核心技术待补充。</p>');
+  if (p.figures.length) {
+    h += '<div class="figures">' + p.figures.map(f =>
+      '<figure' + (f.wide ? ' style="grid-column:1 / -1"' : '') + '><div class="imgbox">' + img(f.src, f.cap, '') + '</div><figcaption>' + esc(f.cap) + '</figcaption></figure>'
+    ).join('') + '</div>';
+  }
+  h += '</section>';
+
+  h += '<section class="dsec"><h3><span class="num">04</span>运行效果</h3>';
+  if (p.video) h += '<div class="playerwrap" data-video="' + esc(p.video) + '"' + (p.cover ? ' data-poster="' + esc(p.cover) + '"' : '') + '></div>';
+  if (p.table) h += '<div class="tblwrap"><table><thead><tr>' + p.table.head.map(x => '<th>' + esc(x) + '</th>').join('') + '</tr></thead><tbody>' +
+    p.table.rows.map(r => '<tr>' + r.map((c, j) => j === 0 ? '<td>' + esc(c) + '</td>' : '<td>' + c + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+  h += '</section>';
+
+  h += '<nav class="pager">' +
+    '<a href="#projects/' + prev.slug + '"><span class="k">← 上一个</span>' + esc(prev.title) + '</a>' +
+    '<a href="#projects/' + next.slug + '"><span class="k">下一个 →</span>' + esc(next.title) + '</a></nav>';
+  return h;
+}
+
+$('#pgrid').innerHTML = DATA.projects.map(projectCard).join('');
+
+// 视频文件能加载时换成播放器，否则保留占位块
+function hydrateVideos(root) {
+  root.querySelectorAll('[data-video]').forEach(box => {
+    const src = box.dataset.video;
+    box.innerHTML = '<div class="ph"><span><b>演示视频占位</b><code>' + esc(src) + '</code></span></div>';
+    const v = document.createElement('video');
+    v.controls = true; v.preload = 'metadata'; v.playsInline = true; v.src = src;
+    if (box.dataset.poster) v.poster = box.dataset.poster;
+    v.addEventListener('loadedmetadata', () => { box.innerHTML = ''; box.appendChild(v); });
+  });
+}
+
+function showProject(slug) {
+  const i = DATA.projects.findIndex(p => p.slug === slug);
+  const grid = $('#pgrid'), detail = $('#pdetail');
+  if (i < 0) { grid.hidden = false; detail.hidden = true; return; }
+  detail.innerHTML = projectDetail(DATA.projects[i], i);
+  hydrateVideos(detail);
+  grid.hidden = true; detail.hidden = false;
+}
+
+/* ---------- 开源贡献 ---------- */
+function ossItem(it, group) {
+  return '<article class="oitem' + (group.muted ? ' muted' : '') + '" id="oss-' + it.key + '">' +
+    '<button class="ohead" type="button" aria-expanded="false" aria-controls="ob-' + it.key + '">' +
+    '<span class="ot">' + esc(it.title) + '</span><span class="os">' + esc(it.summary) + '</span>' +
+    '<span class="obadges">' + badge(it.role) + badge(it.status) + '<span class="chev"></span></span></button>' +
+    '<div class="obody" id="ob-' + it.key + '" hidden>' +
+    it.facts.map(f => '<div class="fact"><div class="fl">' + esc(f[0]) + '</div><p>' + f[1] + '</p></div>').join('') +
+    (it.links && it.links.length ? '<div class="olinks">' + it.links.map(l =>
+      '<a class="oreflink" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + '</a>').join('') + '</div>' : '') +
+    '</div></article>';
+}
+(function () {
+  const o = DATA.oss, s = o.story;
+  $('#view-oss').innerHTML =
+    '<div class="story"><h2>' + esc(s.title) + '</h2>' +
+    '<p class="ointro"><a href="' + esc(o.repo.url) + '" target="_blank" rel="noopener">' + esc(o.repo.name) + ' ↗</a>（GitHub ' + esc(o.stars) + '）是' + esc(o.intro) + '</p>' +
+    '<p class="oline">' + esc(o.summary) + '</p><p>' + s.text + '</p>' +
+    '<div class="layers">' + s.layers.map(l =>
+      '<div class="row"><span class="ly">' + esc(l[0]) + '</span><span class="chips">' + l[1].map(c => '<span class="chip">' + esc(c) + '</span>').join('') + '</span></div>'
+    ).join('') + '</div>' +
+    '</div>' +
+    o.groups.map(g =>
+      '<section class="ogroup"><div class="ghead"><h2>' + esc(g.title) + '</h2><span class="badge">' + g.items.length + '</span>' + (g.note ? '<span class="gnote">' + esc(g.note) + '</span>' : '') + '</div>' +
+      g.items.map(it => ossItem(it, g)).join('') + '</section>'
+    ).join('');
+})();
+
+// 展开与收起（事件委托）
+$('#view-oss').addEventListener('click', e => {
+  const head = e.target.closest('.ohead');
+  if (!head) return;
+  const open = head.getAttribute('aria-expanded') !== 'true';
+  head.setAttribute('aria-expanded', String(open));
+  document.getElementById(head.getAttribute('aria-controls')).hidden = !open;
+});
+
+function openOssItem(key) {
+  const item = document.getElementById('oss-' + key);
+  if (!item) return;
+  const head = $('.ohead', item);
+  head.setAttribute('aria-expanded', 'true');
+  document.getElementById(head.getAttribute('aria-controls')).hidden = false;
+  item.scrollIntoView({ block: 'start', behavior: 'instant' });
+}
+
+/* ---------- 竞赛获奖 ---------- */
+(function () {
+  const todo = '<span class="todo">（待补充）</span>';
+  // 竞赛获奖沿用原来的字段，转成通用的条目格式
+  const contest = DATA.awards.map(a => ({
+    date: a.date, name: a.name, rank: a.rank, work: a.work, cert: a.cert,
+    fields: [['奖项', esc(a.rank)], ['角色', esc(a.role)],
+      a.note ? ['赛事说明', esc(a.note)] : ['核心贡献', a.contrib ? esc(a.contrib) : todo]]
+      .concat(a.project ? [['相关项目', '<a href="#projects/' + esc(a.project) + '">查看项目详情 →</a>']] : [])
+  }));
+  const groups = [{ title: '竞赛获奖', items: contest }].concat(DATA.awardMore);
+  $('#view-awards').innerHTML = groups.map(g =>
+    '<section class="agroup"><div class="ghead"><h2>' + esc(g.title) + '</h2><span class="badge">' + g.items.length + ' 项</span></div>' +
+    '<div class="tl">' + g.items.map(a =>
+      '<div class="tlitem"><div class="date">' + esc(a.date) + '</div><div class="acard"><div>' +
+      '<h3>' + esc(a.name) + (a.tag ? '<span class="arank">' + esc(a.tag) + '</span>' : '') + '</h3>' +
+      (a.work ? '<div class="rk"><span class="badge">' + esc(a.work) + '</span></div>' : '') +
+      (a.fields.length ? '<dl>' + a.fields.map(f => '<dt>' + esc(f[0]) + '</dt><dd>' + f[1] + '</dd>').join('') + '</dl>' : '') +
+      '</div><div class="cert">' + img(a.cert, a.name + (a.rank ? ' ' + a.rank : '') + ' 证书', '') + '</div></div></div>'
+    ).join('') + '</div></section>'
+  ).join('');
+})();
+
+/* ---------- 路由：#projects、#projects/slug、#oss、#oss/key、#awards ---------- */
+let firstRoute = true;
+function route() {
+  const parts = location.hash.replace(/^#/, '').split('/');
+  const tab = TABS.some(t => t.id === parts[0]) ? parts[0] : 'projects';
+  TABS.forEach(t => {
+    document.getElementById('tab-' + t.id).setAttribute('aria-selected', String(t.id === tab));
+    document.getElementById('view-' + t.id).hidden = t.id !== tab;
+  });
+  if (tab === 'projects') showProject(parts[1] || '');
+  // 切换板块或项目时回到内容顶部；深链到某条贡献时由 openOssItem 负责定位
+  const jump = tab === 'oss' && parts[1];
+  if (!firstRoute && !jump) {
+    const y = $('#tabs').offsetHeight + $('#tabs').getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: y, behavior: 'auto' });
+  }
+  if (jump) openOssItem(parts[1]);
+  firstRoute = false;
+}
+window.addEventListener('hashchange', route);
+
+$('#tablist').addEventListener('click', e => {
+  const b = e.target.closest('.tab');
+  if (!b) return;
+  const target = '#' + b.dataset.tab;
+  if (location.hash === target || (b.dataset.tab === 'projects' && location.hash.indexOf('#projects') === 0)) route();
+  else location.hash = target;
+});
+// 左右方向键在板块卡片间移动
+$('#tablist').addEventListener('keydown', e => {
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+  const i = TABS.findIndex(t => t.id === e.target.closest('.tab')?.dataset.tab);
+  if (i < 0) return;
+  const next = TABS[(i + (e.key === 'ArrowRight' ? 1 : TABS.length - 1)) % TABS.length];
+  location.hash = '#' + next.id;
+  $('#tab-' + next.id).focus();
+  e.preventDefault();
+});
+
+/* ---------- 主题切换（与博客共用 theme 键） ---------- */
+const themeBtn = $('#theme');
+function syncTheme() {
+  const dark = document.documentElement.classList.contains('dark');
+  themeBtn.textContent = dark ? '☀' : '☾';
+  themeBtn.setAttribute('aria-label', dark ? '切换到亮色主题' : '切换到暗色主题');
+}
+themeBtn.addEventListener('click', () => {
+  const dark = document.documentElement.classList.toggle('dark');
+  try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+  syncTheme();
+});
+syncTheme();
+
+/* ---------- 灯箱：点击图片放大 ---------- */
+const lb = $('#lb');
+function closeLb() { lb.hidden = true; }
+document.addEventListener('click', e => {
+  const box = e.target.closest('.imgbox, .cert');
+  const pic = box && box.querySelector('img[data-src]');
+  if (pic) {
+    $('#lbimg').src = pic.dataset.src;
+    $('#lbcap').textContent = (box.closest('figure')?.querySelector('figcaption')?.textContent) || pic.alt || '';
+    lb.hidden = false;
+  }
+});
+$('#lbclose').addEventListener('click', closeLb);
+lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+
+route();
+</script>
 </body>
 </html>
